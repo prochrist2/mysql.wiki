@@ -1,3 +1,4 @@
+1. 시간
 SELECT * FROM (
 SELECT DATETIME,SYSTEM,PORT,UE_MB_TO,PGW_MB_TO,MME_MB_TO FROM BS_AMF03_1H.`SMSGW|BRSG`
 where datetime >= '2021-06-01 00:00:00' and port in ('/39.18.136.1','/39.18.41.1') #and port in ('/39.18.136.1','/39.18.41.1')
@@ -6,3 +7,13 @@ SELECT DATETIME,SYSTEM,PORT,UE_MB_TO,PGW_MB_TO,MME_MB_TO FROM BS_AMF04_1H.`SMSGW
 where datetime >= '2021-06-01 00:00:00' and port in ('/39.18.136.1','/39.18.41.1') #and port in ('/39.18.136.1','/39.18.41.1')
 ) T
 ORDER BY DATETIME DESC
+
+2. 일
+SELECT left(datetime,10),port, sum(ue_mb_to), sum(mme_mb_to),sum(pgw_mb_to) from (
+SELECT * FROM BS_AMF03_1H.`SMSGW|BRSG`
+where datetime >= '2021-03-01 00:00:00'
+UNION ALL
+SELECT * FROM BS_AMF04_1H.`SMSGW|BRSG`
+where datetime >= '2021-03-01 00:00:00'
+) t
+group by left(datetime,10),port;
